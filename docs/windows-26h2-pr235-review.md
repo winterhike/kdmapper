@@ -5,6 +5,11 @@ Reviewed on 2026-12-25. This review does not establish that the mapper works on
 Windows driver-trust enforcement can reject the prerequisite driver before
 pattern resolution begins.
 
+Follow-up: [local REA inspection](windows-26h2-local-rea.md) confirms that this
+host reports 26H2 build 26300.9711 and records its installed component identities
+and a public API wrapper. Statements about missing binary evidence below
+describe this initial source-review pass.
+
 ## Revisions and scope
 
 | Item | Identity |
@@ -25,8 +30,9 @@ The mapper's source and inherited PR changes were left unchanged by this review.
 No mapper, symbol helper, sample executable, build event, or driver was run.
 No services, code-integrity settings, or kernel memory were modified. The
 investigation used source inspection, Git metadata, Microsoft documentation,
-and read-only file-version/hash inspection. No matching 26H2 kernel image,
-PDB pair, kernel dump, disassembly, or runtime trace was available.
+and read-only file-version/hash inspection. This initial pass did not establish
+the host's OS identity or obtain a PDB pair, kernel dump, disassembly, or runtime
+trace. No artifacts from the PR author's test systems were supplied.
 
 ## What actually changed in Windows
 
@@ -188,8 +194,8 @@ fourth fallback. The head's GitHub check-runs endpoint returned zero checks and
 the PR reviews endpoint returned an empty array at review time. These facts do
 not prove that no testing occurred elsewhere.
 
-Only these host files were inspected for identity; neither supplies a verified
-26H2 target artifact:
+Only these host files were inspected for identity during the initial pass;
+their association with the host's 26H2 identity was established in the follow-up:
 
 | File | File version | SHA-256 |
 | --- | --- | --- |
@@ -197,8 +203,9 @@ Only these host files were inspected for identity; neither supplies a verified
 | `C:\Windows\System32\ci.dll` | `10.0.26100.8328` | `1A4A8F7D2ED67F9A055025752854DC82E824877C5FBB52A9DE1F8286766051E5` |
 
 The `26100` file-version prefix is not used to infer the installed marketing
-release: shared servicing can retain component version prefixes. These files
-were not paired with the claimed `26300.9711` test environment.
+release: shared servicing can retain component version prefixes. The follow-up
+verified the local OS reports `26300.9711`; the PR author's binary identities
+remain unavailable for comparison.
 
 The following checks would distinguish the hypotheses without running the mapper:
 
@@ -219,11 +226,11 @@ The following checks would distinguish the hypotheses without running the mapper
    as the explanation for that particular attempt. Absence of an event alone
    does not refute it. No such logs were collected here.
 
-No runtime confirmation was performed, in accordance with the request. There
-are no measured `module+RVA` values or verified signature uniqueness results to
-report. Producing a new wildcarded kernel signature from the source alone would
-invent evidence; existing descriptors are linked above rather than presented
-as verified Windows disassembly.
+No runtime confirmation was performed, in accordance with the request. This
+initial source pass measured no `module+RVA` values or signature uniqueness.
+The follow-up records public-export RVAs and a bounded public-wrapper check;
+it does not validate the PR's private pattern targets. Existing PR descriptors
+are linked above rather than presented as verified Windows disassembly.
 
 ## Assessment
 
